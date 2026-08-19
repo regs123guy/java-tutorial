@@ -1,22 +1,23 @@
-function toCelsius(fahrenheit) {
-       return (fahrenheit - 32) * 5 / 9;
+function toCentimeters(inches) {
+       return inches * 2.54;
 }
 
-function convert() {
-       const input = document.getElementById("Finput");
-       const result = document.getElementById("result");
-       const fahrenheit = Number(input.value.trim());
+function convertLength() {
+       const input = document.getElementById("incheinput").value;
+       const inches = input.trim();
 
-       if (input.value.trim() === "") {
-              result.textContent = "Please enter a value.";
-              return;
+       if (inches === "") {
+           document.getElementById("Lengthresult").innerHTML = "Please enter a value.";
+           return;       
        }
 
-       if (!Number.isFinite(fahrenheit)) {
-              result.textContent = "Please enter a valid number.";
-              return;
+       if (isNaN(inches)) {
+           document.getElementById("Lengthresult").innerHTML = "Please enter a valid number.";
+           return;
        }
 
-       const celsius = toCelsius(fahrenheit);
-       result.textContent = fahrenheit + "°F is equal to " + celsius.toFixed(2) + "°C.";
+       const centimeters = toCentimeters(parseFloat(inches));
+       document.getElementById("Lengthresult").innerHTML = centimeters.toFixed(2) + " cm";
 }
+
+document.getElementById("convertLength").addEventListener("click", convertLength);
