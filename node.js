@@ -1,23 +1,23 @@
-function toCentimeters(inches) {
-       return inches * 2.54;
+function toPounds(kilograms) {
+    return kilograms * 2.20462;
 }
 
-function convertLength() {
-       const input = document.getElementById("incheinput").value;
-       const inches = input.trim();
-
-       if (inches === "") {
-           document.getElementById("Lengthresult").innerHTML = "Please enter a value.";
-           return;       
+function convertWeight() {
+       const input = document.getElementById("kginput").value;
+       const  kilograms  = input.trim();
+       
+       if (kilograms === "") {
+                 document.getElementById("Weightresult").innerHTML = "Please enter a value.";
+                 return;
        }
 
-       if (isNaN(inches)) {
-           document.getElementById("Lengthresult").innerHTML = "Please enter a valid number.";
-           return;
+       if (isNaN(kilograms)) {
+                 document.getElementById("Weightresult").innerHTML = "Please enter a valid number.";
+                 return;
        }
 
-       const centimeters = toCentimeters(parseFloat(inches));
-       document.getElementById("Lengthresult").innerHTML = centimeters.toFixed(2) + " cm";
+       const pounds = toPounds(parseFloat(kilograms));
+       document.getElementById("Weightresult").innerHTML = pounds.toFixed(2) + " lbs";
 }
 
-document.getElementById("convertLength").addEventListener("click", convertLength);
+document.getElementById("convertWeight").addEventListener("click", convertWeight);
