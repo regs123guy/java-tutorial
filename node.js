@@ -1,22 +1,20 @@
-function toCelsius(fahrenheit) {
-       return (fahrenheit - 32) * 5 / 9;
-}
 
-function convert() {
-       const input = document.getElementById("Finput");
-       const result = document.getElementById("result");
-       const fahrenheit = Number(input.value.trim());
+const headers = document.querySelectorAll('.accordion-header');
 
-       if (input.value.trim() === "") {
-              result.textContent = "Please enter a value.";
-              return;
-       }
+headers.forEach(function(header) {
+  header.addEventListener('click', function() {
+    
+    
+    const content = header.nextElementSibling;
 
-       if (!Number.isFinite(fahrenheit)) {
-              result.textContent = "Please enter a valid number.";
-              return;
-       }
+    document.querySelectorAll('.accordion-content').forEach(function(item) {
+      if (item !== content) {
+        item.classList.remove('active');
+      }
+    });
 
-       const celsius = toCelsius(fahrenheit);
-       result.textContent = fahrenheit + "°F is equal to " + celsius.toFixed(2) + "°C.";
-}
+    /
+    content.classList.toggle('active');
+    
+  });
+});

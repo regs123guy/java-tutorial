@@ -1,0 +1,18 @@
+.accordion-content {
+  display: none; /* Hide answer sections by default */
+  padding: 10px;
+  background-color: #f9f9f9;
+}
+
+.accordion-header {
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Class to reveal active content */
+.accordion-content.active {
+  display: block;
+}
